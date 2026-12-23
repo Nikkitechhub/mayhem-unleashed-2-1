@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#10151d">
+  <title>MAYHEM UNLEASHED</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+
+    <header class="topbar">
+      <div class="brand">MAYHEM <span>UNLEASHED</span></div>
+      <div class="top-coins">◆ <span id="menuCoins">0</span></div>
+    </header>
+
+    <main>
+      <!-- HOME -->
+      <section id="home" class="screen active">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow">OFF-ROAD • EXTREME • RACING</div>
+            <h1>MAYHEM<br><span>UNLEASHED</span></h1>
+            <p>Conquer the hills. Own the road.</p>
+            <div class="hero-actions">
+              <button id="playBtn" class="btn primary">START RACING</button>
+              <button id="garageBtn" class="btn">GARAGE</button>
+              <button id="worldsBtn" class="btn">WORLDS</button>
+            </div>
+          </div>
+          <div class="showcase">
+            <canvas id="showcaseCanvas" width="620" height="330"></canvas>
+            <div class="showcase-label">BUILT TO BREAK THE LIMITS</div>
+          </div>
+        </div>
+        <div class="home-bottom">
+          <div class="info-tile"><small>YOUR BEST DISTANCE</small><strong id="homeBest">0 m</strong></div>
+          <div class="info-tile"><small>MISSIONS COMPLETED</small><strong id="homeMissions">0</strong></div>
+          <button id="settingsBtn" class="btn small">⚙ SETTINGS</button>
+        </div>
+      </section>
+
+      <!-- WORLD SELECT -->
+      <section id="worlds" class="screen">
+        <div class="screen-heading">
+          <div><div class="eyebrow">CHOOSE YOUR BATTLEFIELD</div><h2>WORLD SELECT</h2></div>
+          <button class="btn small backBtn">BACK</button>
+        </div>
+        <div class="world-grid">
+          <button class="world-card selected" data-world="forest">
+            <span class="world-art forest-art"></span>
+            <strong>GREEN HILLS</strong><small>Rolling terrain • Easy</small>
+            <span class="world-lock" id="forestStatus">AVAILABLE</span>
+          </button>
+          <button class="world-card" data-world="desert">
+            <span class="world-art desert-art"></span>
+            <strong>DESERT STORM</strong><small>Rough dunes • Medium</small>
+            <span class="world-lock" id="desertStatus">UNLOCK: 500 COINS</span>
+          </button>
+          <button class="world-card" data-world="snow">
+            <span class="world-art snow-art"></span>
+            <strong>FROZEN PEAK</strong><small>Slippery slopes • Hard</small>
+            <span class="world-lock" id="snowStatus">UNLOCK: 1000 COINS</span>
+          </button>
+          <button class="world-card" data-world="volcano">
+            <span class="world-art volcano-art"></span>
+            <strong>VOLCANO RUN</strong><small>Extreme terrain • Expert</small>
+            <span class="world-lock" id="volcanoStatus">UNLOCK: 1800 COINS</span>
+          </button>
+        </div>
+        <button id="worldStartBtn" class="btn primary wide">RACE IN THIS WORLD</button>
+      </section>
+
+      <!-- GARAGE -->
+      <section id="garage" class="screen">
+        <div class="screen-heading">
+          <div><div class="eyebrow">YOUR MACHINES</div><h2>THE GARAGE</h2></div>
+          <button class="btn small backBtn">BACK</button>
+        </div>
+        <div class="garage-layout">
+          <div class="truck-preview">
+            <canvas id="garageCanvas" width="600" height="330"></canvas>
+            <h2 id="carName">IRON BEAST</h2>
+            <p id="carDescription">A powerful all-rounder.</p>
+            <div class="car-switch">
+              <button id="prevCar" class="btn">◀</button>
+              <span id="carCounter">1 / 4</span>
+              <button id="nextCar" class="btn">▶</button>
+            </div>
+            <button id="selectCarBtn" class="btn primary wide">SELECT VEHICLE</button>
+          </div>
+          <div class="upgrade-panel">
+            <div class="coin-line">YOUR COINS <strong>◆ <span id="garageCoins">0</span></strong></div>
+            <div class="stat-row"><span>ENGINE</span><div class="stat-track"><i id="engineLevel"></i></div><button id="engineUpgradeBtn">UPGRADE</button></div>
+            <div class="stat-row"><span>SUSPENSION</span><div class="stat-track"><i id="suspensionLevel"></i></div><button id="suspensionUpgradeBtn">UPGRADE</button></div>
+            <div class="stat-row"><span>TIRES</span><div class="stat-track"><i id="tiresLevel"></i></div><button id="tiresUpgradeBtn">UPGRADE</button></div>
+            <div class="stat-row"><span>ARMOR</span><div class="stat-track"><i id="armorLevel"></i></div><button id="armorUpgradeBtn">UPGRADE</button></div>
+            <button id="repairBtn" class="btn wide">REPAIR VEHICLE — 100 ◆</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- GAME -->
+      <section id="gameScreen" class="screen game-screen">
+        <canvas id="gameCanvas"></canvas>
+        <div class="hud">
+          <div class="hud-left">
+            <div class="hud-box"><small>SPEED</small><strong><span id="speedValue">0</span> <small>KM/H</small></strong></div>
+            <div class="hud-box"><small>DISTANCE</small><strong><span id="distanceValue">0</span> m</strong></div>
+            <div class="hud-box"><small>COINS</small><strong>◆ <span id="coinValue">0</span></strong></div>
+          </div>
+          <div class="hud-right">
+            <button id="pauseBtn" class="pause-button">Ⅱ</button>
+            <div class="hud-box"><small>WORLD</small><strong id="raceWorld">GREEN HILLS</strong></div>
+            <div class="meter"><label>FUEL</label><div><i id="fuelBar"></i></div></div>
+            <div class="meter"><label>NITRO</label><div><i id="nitroBar"></i></div></div>
+            <div class="meter"><label>DAMAGE</label><div><i id="damageBar"></i></div></div>
+            <div class="meter"><label>RPM</label><div><i id="rpmBar"></i></div></div>
+          </div>
+          <div id="raceNotification" class="race-notification"></div>
+          <div id="comboDisplay" class="combo-display">COMBO x<span id="comboValue">1</span></div>
+        </div>
+        <div class="touch-controls">
+          <button id="brakeBtn" class="control-btn">BRAKE</button>
+          <button id="jumpBtn" class="control-btn jump-control">JUMP</button>
+          <button id="nitroBtn" class="control-btn nitro-control">NITRO</button>
+          <button id="gasBtn" class="control-btn gas-control">GAS</button>
+        </div>
+        <div id="damageOverlay"></div>
+      </section>
+
+      <!-- PAUSE -->
+      <section id="pauseScreen" class="screen overlay-screen">
+        <div class="modal">
+          <div class="eyebrow">TAKE A BREATHER</div><h2>PAUSED</h2>
+          <button id="resumeBtn" class="btn primary wide">RESUME</button>
+          <button id="restartBtn" class="btn wide">RESTART RACE</button>
+          <button id="exitBtn" class="btn wide">EXIT TO MENU</button>
+        </div>
+      </section>
+
+      <!-- GAME OVER -->
+      <section id="gameOverScreen" class="screen overlay-screen">
+        <div class="modal">
+          <div class="eyebrow">RACE COMPLETE</div><h2 id="resultTitle">RUN OVER</h2>
+          <div class="result-grid">
+            <div><small>DISTANCE</small><strong id="finalDistance">0 m</strong></div>
+            <div><small>COINS</small><strong id="finalCoins">0</strong></div>
+            <div><small>SCORE</small><strong id="finalScore">0</strong></div>
+            <div><small>FLIPS</small><strong id="finalStunts">0</strong></div>
+          </div>
+          <button id="retryBtn" class="btn primary wide">RACE AGAIN</button>
+          <button id="resultHomeBtn" class="btn wide">MAIN MENU</button>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section id="settingsScreen" class="screen">
+        <div class="screen-heading"><h2>SETTINGS</h2><button class="btn small backBtn">BACK</button></div>
+        <div class="settings-panel">
+          <label>Sound effects <input id="soundToggle" type="checkbox" checked></label>
+          <label>Background music <input id="musicToggle" type="checkbox" checked></label>
+          <label>Screen shake <input id="shakeToggle" type="checkbox" checked></label>
+          <label>Effects quality
+            <select id="qualitySelect"><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select>
+          </label>
+          <label>Master volume <input id="volumeSlider" type="range" min="0" max="100" value="65"></label>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
